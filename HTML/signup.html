@@ -1,0 +1,172 @@
+<html>
+<head>
+<title>Sign Up Page</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial;
+
+    background-image: url("signupimg2.jpg");
+    background-size: cover;
+    background-position: center;
+
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Signup Box */
+
+.signup-box{
+    background: rgba(255,255,255,0.9);
+    padding:35px;
+    width:380px;
+    border-radius:10px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+    text-align:center;
+}
+
+h2{
+    color: goldenrod;
+    margin-bottom:20px;
+}
+
+/* Inputs */
+
+input, select{
+    width:90%;
+    padding:8px;
+    margin:8px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+/* Button */
+
+button{
+    width:95%;
+    padding:10px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1e7e34;
+}
+
+a{
+    color:red;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="signup-box">
+
+<h2>Sign Up</h2>
+
+<form>
+
+Full Name  
+<input type="text" name="uname" placeholder="Enter your fullname" required>
+
+Mobile No  
+<input type="tel" name="tph" placeholder="Enter your Mobile Number" pattern="[0-9]{10}" required>
+
+User Name  
+<input type="text" id="uname" placeholder="Enter your username" required>
+
+Email  
+<input type="email" name="mail" placeholder="Enter your email" required>
+
+Password  
+<input type="password" id="password" placeholder="Enter your password" required>
+
+Load Type  
+<select id="loadType">
+<option value="">Select Type</option>
+<option>Domestic</option>
+<option>Commercial</option>
+<option>Industrial</option>
+</select>
+
+<br>
+
+<button type="button" onclick="signup()">Register</button>
+
+<p>Already have an account <a href="login.html">Login</a></p>
+
+</form>
+
+</div>
+
+<script>
+
+function generateMeterCode(){
+return "MTR" + Date.now().toString().slice(-6);
+}
+
+function signup(){
+
+let fullName=document.querySelector('input[name="uname"]').value;
+let mobile=document.querySelector('input[name="tph"]').value;
+let userName=document.getElementById("uname").value;
+let email=document.querySelector('input[name="mail"]').value;
+let password=document.getElementById("password").value;
+let loadType=document.getElementById("loadType").value;
+
+if(!fullName || !mobile || !userName || !email || !password){
+alert("Please fill all details");
+return;
+}
+
+let users=JSON.parse(localStorage.getItem("users")) || {};
+
+for(let meter in users){
+
+if(
+users[meter].userName===userName ||
+users[meter].email===email ||
+users[meter].mobile===mobile
+){
+alert("Username / Email / Mobile already exists ❌");
+return;
+}
+
+}
+
+let meterID=generateMeterCode();
+
+users[meterID]={
+fullName:fullName,
+mobile:mobile,
+userName:userName,
+email:email,
+password:password,
+loadType:loadType,
+loads:[],
+complaints:[]
+};
+
+localStorage.setItem("users",JSON.stringify(users));
+
+alert("Registration Successful!\nYour Meter ID: "+meterID);
+
+window.location.href="login.html";
+
+}
+
+</script>
+
+</body>
+</html>

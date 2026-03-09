@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-image: url("power.jpg");
+    background-size: cover;
+    background-position: center;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.overlay{
+    background: rgba(0,0,0,0.65);
+    padding:50px;
+    border-radius:10px;
+    text-align:center;
+    color:white;
+    width:450px;
+}
+
+h1{
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+p{
+    font-size:17px;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:block;
+    width:220px;
+    margin:15px auto;
+    padding:12px;
+    font-size:18px;
+    text-decoration:none;
+    border-radius:6px;
+    color:white;
+    transition:0.3s;
+}
+
+.login{
+    background:#28a745;
+}
+
+.login:hover{
+    background:#1f7a32;
+}
+
+.signup{
+    background:#007bff;
+}
+
+.signup:hover{
+    background:#0056b3;
+}
+
+/* ADMIN BUTTON */
+.admin{
+    background:#ff8800;
+}
+
+.admin:hover{
+    background:#cc6d00;
+}
+
+.footer{
+    margin-top:20px;
+    font-size:14px;
+    color:#ccc;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h1>Integrated Energy & Power Management System</h1>
+
+<p>Smart monitoring of electricity consumption, overload detection, billing analysis, and issue reporting.</p>
+
+<a href="login.html" class="btn login">User Login</a>
+
+<a href="signup.html" class="btn signup">Register</a>
+
+<a href="login.html?admin=true" class="btn admin">Admin Login</a>
+
+<div class="footer">
+Power Monitoring Dashboard
+</div>
+
+</div>
+
+</body>
+</html>

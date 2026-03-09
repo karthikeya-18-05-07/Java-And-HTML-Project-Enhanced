@@ -1,0 +1,176 @@
+<html>
+<head>
+<title>Login Page</title>
+
+<style>
+
+body{
+margin:0;
+font-family: Arial;
+
+background-image:url("login2.jpg");
+background-size:cover;
+background-position:center;
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.login-box{
+background:rgba(255,255,255,0.9);
+padding:40px;
+width:350px;
+border-radius:10px;
+box-shadow:0 0 20px rgba(0,0,0,0.4);
+text-align:center;
+}
+
+h2{
+color:chocolate;
+margin-bottom:20px;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+width:95%;
+padding:10px;
+background:#007bff;
+color:white;
+border:none;
+border-radius:5px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+a{
+color:red;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2>Login</h2>
+
+<form onsubmit="event.preventDefault(); login();">
+
+User Name<br>
+<input type="text" id="username" placeholder="Enter your username" required>
+
+Password<br>
+<input type="password" id="pass" placeholder="Enter your password" required>
+
+<br>
+
+<button type="submit">Login</button>
+
+<p id="signupText">Don't have an account <a href="signup.html">Sign Up</a></p>
+
+</form>
+
+</div>
+
+<script>
+
+function login(){
+
+let username=document.getElementById("username").value.trim();
+let password=document.getElementById("pass").value;
+
+if(username==="" || password===""){
+alert("Please enter Username and Password");
+return;
+}
+
+/* Government Official Login */
+
+if(username==="admin" && password==="admin123"){
+alert("Government Official Login Successful");
+window.location.href="admin.html";
+return;
+}
+
+let users=JSON.parse(localStorage.getItem("users"));
+
+if(!users){
+alert("No users found. Please Sign Up first.");
+return;
+}
+
+let usernameFound=false;
+
+for(let meter in users){
+
+if(users[meter].userName===username){
+
+usernameFound=true;
+
+if(users[meter].password===password){
+
+if(!users[meter].loads){
+users[meter].loads=[];
+}
+
+/* simulate new load entry */
+let newLoad=Math.floor(Math.random()*300)+50;
+
+users[meter].loads.push(newLoad);
+
+localStorage.setItem("users",JSON.stringify(users));
+localStorage.setItem("currentMeter",meter);
+
+alert("Login Successful!");
+window.location.href="home.html";
+return;
+
+}else{
+alert("Wrong Password ❌");
+return;
+}
+
+}
+
+}
+
+if(!usernameFound){
+alert("Username not registered ❌");
+}
+
+}
+
+</script>
+<script>
+
+/* hide signup for admin login */
+
+window.onload = function(){
+
+let params = new URLSearchParams(window.location.search);
+
+if(params.get("admin") === "true"){
+document.getElementById("signupText").style.display = "none";
+}
+
+}
+
+</script>
+
+</body>
+</html>

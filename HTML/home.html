@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Home Page</title>
+
+<style>
+
+body{
+background-image:url("homeimg.jpg");
+background-repeat:no-repeat;
+background-size:cover;
+font-family:Arial, sans-serif;
+margin:0;
+}
+
+/* NAVIGATION BAR */
+
+.navbar{
+background:black;
+padding:12px;
+text-align:center;
+}
+
+.navbar a{
+color:white;
+margin:0 20px;
+text-decoration:none;
+font-size:18px;
+font-weight:bold;
+}
+
+.navbar a:hover{
+color:yellow;
+}
+
+/* CONTENT BOX */
+
+.box{
+border:2px solid #333;
+border-radius:8px;
+padding:20px;
+margin:20px;
+background-color:rgba(255,255,255,0.9);
+box-shadow:2px 2px 5px rgba(0,0,0,0.3);
+}
+
+marquee{
+color:red;
+}
+
+</style>
+</head>
+
+<body>
+
+<marquee><h1>Integrated Energy and Power Management System</h1></marquee>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<a href="display.html">Display Loads</a>
+
+<a href="bill.html">Generate Bill</a>
+
+<a href="report.html">Report Issue</a>
+
+<a href="displayreport.html">Display Reports</a>
+
+<a href="#" onclick="logout()">Logout</a>
+
+</div>
+
+<!-- CONTENTS -->
+
+<div id="con" class="box">
+
+<h2>Contents</h2>
+
+<p>
+The webpage provides a real-time overview of the Integrated Energy and Power Management System.
+It displays total load records, average consumption, and peak demand values.
+The system highlights abnormal consumption patterns for billing anomaly detection.
+Transformer load status is monitored to identify overload conditions.
+Recent load activities are shown to help track energy usage trends.
+This centralized view enables efficient monitoring, analysis, and decision-making for power management.
+</p>
+
+</div>
+
+<!-- IMPORTANCE -->
+
+<div id="imp" class="box">
+
+<h2>What Our Website Does</h2>
+
+<ul>
+
+<li>Save Energy – Identify abnormal usage patterns and reduce waste</li>
+
+<li>Cut Costs – Detect billing anomalies early</li>
+
+<li>Ensure Reliability – Monitor transformer loads</li>
+
+<li>Make Smarter Decisions – Structured data analysis</li>
+
+<li>Promote Sustainability – Eco-friendly energy awareness</li>
+
+</ul>
+
+</div>
+
+<!-- ABOUT US -->
+
+<div id="aboutus" class="box">
+
+<h2>About Us</h2>
+
+<p>
+Our Integrated Energy and Power Management System is designed to monitor and analyze electricity consumption efficiently.
+</p>
+
+<p>
+It helps detect peak demand, billing anomalies, and transformer overload conditions.
+</p>
+
+<p>
+The system supports smarter decision-making through structured data analysis and real-time monitoring.
+</p>
+
+</div>
+
+<!-- CONTACT -->
+
+<div id="contactus" class="box">
+
+<h2>Contact Us</h2>
+
+<ul>
+
+<li>Phone: 44587632198</li>
+
+<li>Email: powermanagement@pow.gov.in</li>
+
+</ul>
+
+</div>
+<script>
+function logout(){
+localStorage.removeItem("currentMeter");
+alert("Logged out successfully");
+window.location.href="dashboard.html";
+}
+</script>
+
+</body>
+</html>

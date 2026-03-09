@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Generate Bill</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-image: url("billimg.jpg"); /* power related image */
+    background-size: cover;
+    background-position: center;
+
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Bill Card */
+
+.bill-box{
+    background: rgba(255,255,255,0.92);
+    padding:40px;
+    width:350px;
+    border-radius:10px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+    text-align:center;
+}
+
+h2{
+    color:#2c3e50;
+    margin-bottom:25px;
+}
+
+/* info text */
+
+p{
+    font-size:18px;
+    margin:12px 0;
+}
+
+/* button */
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    font-size:16px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+/* bill result */
+
+#bill{
+    font-size:22px;
+    color:green;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="bill-box">
+
+<h2>Electricity Bill</h2>
+
+<p><b>Meter:</b> <span id="meter"></span></p>
+
+<p><b>Total Load:</b> <span id="total"></span></p>
+
+<button onclick="generateBill()">Generate Bill</button>
+
+<p><b>Bill Amount:</b> <span id="bill"></span></p>
+
+</div>
+
+<script>
+
+let currentUser;
+
+window.onload = function(){
+
+    let meter = localStorage.getItem("currentMeter");
+    let users = JSON.parse(localStorage.getItem("users"));
+
+    currentUser = users[meter];
+
+    if(!currentUser.loads){
+        currentUser.loads = [];
+    }
+
+    document.getElementById("meter").innerHTML = meter;
+
+    let total = currentUser.loads.reduce((a,b)=> a + parseFloat(b), 0);
+    document.getElementById("total").innerHTML = total + " kW";
+}
+
+function generateBill(){
+
+    let rate = {
+        Domestic: 5,
+        Commercial: 8,
+        Industrial: 12
+    };
+
+    let total = currentUser.loads.reduce((a,b)=> a + Number(b), 0);
+    let bill = total * rate["Domestic"];
+
+    document.getElementById("bill").innerHTML = "₹ " + bill;
+}
+
+</script>
+
+</body>
+</html>

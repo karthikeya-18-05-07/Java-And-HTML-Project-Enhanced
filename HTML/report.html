@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Report Issue</title>
+
+<style>
+body{
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to right, #4e73df, #1cc88a); /* smooth gradient */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container{
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    width: 350px;
+    text-align: center;
+}
+
+select, textarea{
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+textarea{
+    height: 80px;
+    resize: none;
+}
+
+button{
+    padding: 8px 15px;
+    background-color: #4e73df;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: #2e59d9;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Report Issue</h2>
+
+<select id="issue">
+<option value="">Select Issue</option>
+<option>Power Failure</option>
+<option>Voltage Fluctuation</option>
+<option>Billing Issue</option>
+</select>
+
+<textarea id="desc" placeholder="Describe issue"></textarea>
+
+<button onclick="submitReport()">Submit</button>
+
+</div>
+
+<script>
+function submitReport(){
+
+    let meter = localStorage.getItem("currentMeter");
+    let users = JSON.parse(localStorage.getItem("users"));
+
+    let issue = document.getElementById("issue").value;
+    let desc = document.getElementById("desc").value;
+
+    if(!issue || !desc){
+        alert("Fill all details");
+        return;
+    }
+
+    // Ensure complaints array exists
+    if(!users[meter].complaints){
+        users[meter].complaints = [];
+    }
+
+    let complaint = {
+        id: "CMP" + Math.floor(Math.random()*10000),
+        issue: issue + " - " + desc,
+        date: new Date().toLocaleDateString()
+    };
+
+    users[meter].complaints.push(complaint);
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Report Submitted");
+
+    document.getElementById("issue").value="";
+    document.getElementById("desc").value="";
+}
+</script>
+
+</body>
+</html>

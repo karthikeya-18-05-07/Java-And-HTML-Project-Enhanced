@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Government Monitoring Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#eef3ff;
+text-align:center;
+}
+
+table{
+margin:auto;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+border:1px solid black;
+padding:10px;
+}
+
+th{
+background:#0047ab;
+color:white;
+}
+
+.overload{
+color:red;
+font-weight:bold;
+}
+
+.anomaly{
+color:orange;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Government Power Monitoring Dashboard</h1>
+
+<button onclick="logout()">Logout</button>
+<br><br>
+<table>
+
+<thead>
+<tr>
+<th>Meter</th>
+<th>User</th>
+<th>Total Load</th>
+<th>Overloads</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="table"></tbody>
+
+</table>
+<h2>All User Reports</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Meter</th>
+<th>User</th>
+<th>Issue</th>
+<th>Date</th>
+</tr>
+</thead>
+
+<tbody id="reportTable"></tbody>
+
+</table>
+<script>
+
+let users = JSON.parse(localStorage.getItem("users")) || {};
+let table = document.getElementById("table");
+
+let limit = {
+Domestic:250,
+Commercial:600,
+Industrial:1000
+};
+
+/* store results to sort priority */
+
+let rows = [];
+
+for(let meter in users){
+
+let user = users[meter];
+
+if(!user.loads){
+user.loads=[];
+}
+
+let overloadCount = 0;
+let anomalyChange = false;
+
+/* overload detection */
+
+user.loads.forEach(load=>{
+if(user.loadType && load > limit[user.loadType]){
+overloadCount++;
+}
+});
+
+/* sudden usage spike detection */
+
+for(let i=1;i<user.loads.length;i++){
+
+let diff = Math.abs(user.loads[i] - user.loads[i-1]);
+
+if(diff > 200){
+anomalyChange = true;
+}
+
+}
+
+/* decide status */
+
+let status = "Normal";
+
+if(overloadCount > 0){
+status = "Overload";
+}
+
+if(overloadCount > 3){
+status = "Anomaly";
+}
+
+if(anomalyChange){
+status = "Usage Spike Anomaly";
+}
+
+/* total load */
+
+let total = user.loads.reduce((a,b)=>a+Number(b),0);
+
+/* push row data */
+
+rows.push({
+meter:meter,
+user:user.userName,
+total:total,
+overloads:overloadCount,
+status:status
+});
+
+}
+
+/* PRIORITIZE overload users first */
+
+rows.sort((a,b)=> b.overloads - a.overloads);
+
+/* display table */
+
+rows.forEach(data=>{
+
+let row = document.createElement("tr");
+
+row.innerHTML = `
+<td>${data.meter}</td>
+<td>${data.user}</td>
+<td>${data.total}</td>
+<td>${data.overloads}</td>
+<td class="${
+data.status=='Anomaly'||data.status=='Usage Spike Anomaly'
+?'anomaly'
+:data.status=='Overload'
+?'overload'
+:''
+}">
+${data.status}
+</td>
+`;
+
+table.appendChild(row);
+
+});
+/* DISPLAY ALL USER REPORTS FOR ADMIN */
+
+let reportTable = document.getElementById("reportTable");
+
+for(let meter in users){
+
+let user = users[meter];
+
+if(!user.complaints) continue;
+
+user.complaints.forEach(c => {
+
+let row = document.createElement("tr");
+
+row.innerHTML = `
+<td>${meter}</td>
+<td>${user.userName}</td>
+<td>${c.issue}</td>
+<td>${c.date}</td>
+`;
+
+reportTable.appendChild(row);
+
+});
+
+}
+function logout(){
+alert("Admin Logged Out");
+window.location.href="dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

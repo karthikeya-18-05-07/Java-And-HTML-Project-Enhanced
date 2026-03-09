@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Reports</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background-color: #f0f8ff;
+    text-align:center;
+}
+
+table{
+    margin:20px auto;
+    border-collapse:collapse;
+    background:white;
+}
+
+th,td{
+    border:1px solid black;
+    padding:10px 15px;
+}
+
+th{
+    background:#0077cc;
+    color:white;
+}
+
+.status{
+    color:green;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>My Reports</h2>
+
+<p><b>Meter:</b> <span id="meter"></span></p>
+
+<table>
+<thead>
+<tr>
+<th>S.No</th>
+<th>Report Type</th>
+<th>Status</th>
+<th>Remarks</th>
+</tr>
+</thead>
+
+<tbody id="reportTable">
+</tbody>
+
+</table>
+
+<script>
+
+window.onload = function(){
+
+    let meter = localStorage.getItem("currentMeter");
+    let users = JSON.parse(localStorage.getItem("users"));
+    let user = users[meter];
+
+    document.getElementById("meter").innerHTML = meter;
+
+    let table = document.getElementById("reportTable");
+
+    if(!user.complaints || user.complaints.length === 0){
+        table.innerHTML = "<tr><td colspan='4'>No reports submitted</td></tr>";
+        return;
+    }
+
+    user.complaints.forEach(function(c, index){
+
+        let row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${index+1}</td>
+            <td>${c.issue}</td>
+            <td class="status">Submitted</td>
+            <td>Under Review</td>
+        `;
+
+        table.appendChild(row);
+    });
+
+}
+
+</script>
+
+</body>
+</html> 

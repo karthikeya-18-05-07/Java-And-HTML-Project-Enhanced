@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Display Loads</title>
+
+<style>
+
+body{
+font-family:Arial;
+background-color:#e6f2ff;
+text-align:center;
+}
+
+table{
+margin:20px auto;
+border-collapse:collapse;
+background-color:white;
+}
+
+th,td{
+border:1px solid black;
+padding:8px 15px;
+}
+
+th{
+background-color:#3399ff;
+color:white;
+}
+
+.overload{
+color:red;
+font-weight:bold;
+}
+
+.anomaly{
+color:orange;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>My Load History</h2>
+
+<p><b>Meter:</b> <span id="meter"></span></p>
+
+<table>
+
+<thead>
+<tr>
+<th>S.No</th>
+<th>Load (kW)</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="loadTable"></tbody>
+
+</table>
+
+<script>
+
+window.onload=function(){
+
+let meter=localStorage.getItem("currentMeter");
+let users=JSON.parse(localStorage.getItem("users"));
+
+if(!meter || !users || !users[meter]){
+alert("Please login first");
+window.location.href="login.html";
+return;
+}
+
+let user=users[meter];
+
+if(!user.loads){
+user.loads=[];
+}
+
+document.getElementById("meter").innerText=meter;
+
+let limit={
+Domestic:250,
+Commercial:600,
+Industrial:1000
+};
+
+let table=document.getElementById("loadTable");
+table.innerHTML="";
+
+if(user.loads.length===0){
+table.innerHTML="<tr><td colspan='3'>No loads recorded</td></tr>";
+return;
+}
+
+let overloadCount=0;
+
+user.loads.forEach(function(load,index){
+
+let status="Normal";
+
+if(user.loadType && load>limit[user.loadType]){
+status="Overload";
+overloadCount++;
+}
+
+let row=document.createElement("tr");
+
+row.innerHTML=`
+<td>${index+1}</td>
+<td>${load}</td>
+<td class="${status==='Overload'?'overload':''}">
+${status}
+</td>
+`;
+
+table.appendChild(row);
+
+});
+
+/* anomaly detection */
+
+if(overloadCount>3){
+
+let row=document.createElement("tr");
+
+row.innerHTML=`
+<td colspan="3" class="anomaly">
+⚠ Anomaly Detected: More than 3 overload events
+</td>
+`;
+
+table.appendChild(row);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
